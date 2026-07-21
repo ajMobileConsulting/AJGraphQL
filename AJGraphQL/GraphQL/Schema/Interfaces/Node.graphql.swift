@@ -1,0 +1,73 @@
+// @generated
+// This file was automatically generated and should not be edited.
+
+import ApolloAPI
+
+extension AJGraphQL.Interfaces {
+  /// An object with a globally unique identifier. All objects that can be identified by a unique ID implement this interface.
+  nonisolated static let Node = ApolloAPI.Interface(
+    name: "Node",
+    keyFields: nil,
+    implementingObjects: [
+      "PaAlumnaeChapterCharms",
+      "EnqueuedScript",
+      "EnqueuedStylesheet",
+      "ContentType",
+      "Taxonomy",
+      "User",
+      "Comment",
+      "MediaItem",
+      "Page",
+      "Post",
+      "Category",
+      "PostFormat",
+      "Tag",
+      "UserRole",
+      "PaCharmNumber",
+      "VariationAttribute",
+      "ShippingClass",
+      "VisibleProduct",
+      "PaFirstGreekLetter",
+      "PaInitiateYear",
+      "PaMaterials",
+      "PaSeason",
+      "PaSecondGreekLetter",
+      "ProductBrand",
+      "ProductCategory",
+      "GlobalProductAttribute",
+      "ProductTag",
+      "ProductType",
+      "SimpleAttribute",
+      "Coupon",
+      "Customer",
+      "PaymentGateway",
+      "PaymentTokenCC",
+      "PaymentTokenECheck",
+      "DownloadableItem",
+      "Order",
+      "CouponLine",
+      "FeeLine",
+      "TaxLine",
+      "TaxRate",
+      "LineItem",
+      "Refund",
+      "ShippingLine",
+      "ShippingMethod",
+      "LocalProductAttribute",
+      "Menu",
+      "MenuItem",
+      "Plugin",
+      "ShippingZone",
+      "Theme",
+      "CommentAuthor",
+      "SimpleCartItem",
+      "SimpleProductVariation",
+      "OrderNote",
+      "SimpleProduct",
+      "VariableProduct",
+      "ExternalProduct",
+      "GroupProduct",
+      "TaxClass"
+    ]
+  )
+}

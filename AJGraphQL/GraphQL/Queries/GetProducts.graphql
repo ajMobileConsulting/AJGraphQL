@@ -1,0 +1,48 @@
+query GetProducts($first: Int!, $after: String) {
+    products(first: $first, after: $after) {
+        edges {
+            node {
+                id
+                databaseId
+                name
+                description
+                shortDescription
+                slug
+                type
+                image {
+                    sourceUrl
+                    altText
+                }
+                ... on SimpleProduct {
+                    price
+                    stockStatus
+                }
+                ... on VariableProduct {
+                    price
+                    stockStatus
+                }
+                galleryImages {
+                    edges {
+                        node {
+                            altText
+                            sourceUrl
+                        }
+                    }
+                }
+                productDetails {
+                    customChapterOrder
+                    materialsCare
+                    shippingReturns
+                    fieldGroupName
+                }
+            }
+        }
+        found
+        pageInfo {
+            endCursor
+            hasNextPage
+            hasPreviousPage
+            startCursor
+        }
+    }
+}

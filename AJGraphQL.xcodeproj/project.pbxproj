@@ -6,6 +6,11 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		50F7FD53300FB4A600000B92 /* Apollo in Frameworks */ = {isa = PBXBuildFile; productRef = 50F7FD52300FB4A600000B92 /* Apollo */; };
+		50F7FD55300FB5DF00000B92 /* apollo-codegen-config.json in Resources */ = {isa = PBXBuildFile; fileRef = 50F7FD54300FB5DF00000B92 /* apollo-codegen-config.json */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		50F7FD29300FB32B00000B92 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -27,6 +32,7 @@
 		50F7FD1B300FB32900000B92 /* AJGraphQL.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AJGraphQL.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		50F7FD28300FB32B00000B92 /* AJGraphQLTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AJGraphQLTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		50F7FD32300FB32B00000B92 /* AJGraphQLUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AJGraphQLUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		50F7FD54300FB5DF00000B92 /* apollo-codegen-config.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "apollo-codegen-config.json"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -52,6 +58,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				50F7FD53300FB4A600000B92 /* Apollo in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -75,6 +82,7 @@
 		50F7FD12300FB32900000B92 = {
 			isa = PBXGroup;
 			children = (
+				50F7FD54300FB5DF00000B92 /* apollo-codegen-config.json */,
 				50F7FD1D300FB32900000B92 /* AJGraphQL */,
 				50F7FD2B300FB32B00000B92 /* AJGraphQLTests */,
 				50F7FD35300FB32B00000B92 /* AJGraphQLUITests */,
@@ -112,6 +120,7 @@
 			);
 			name = AJGraphQL;
 			packageProductDependencies = (
+				50F7FD52300FB4A600000B92 /* Apollo */,
 			);
 			productName = AJGraphQL;
 			productReference = 50F7FD1B300FB32900000B92 /* AJGraphQL.app */;
@@ -195,6 +204,9 @@
 			);
 			mainGroup = 50F7FD12300FB32900000B92;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				50F7FD51300FB4A600000B92 /* XCRemoteSwiftPackageReference "apollo-ios" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 50F7FD1C300FB32900000B92 /* Products */;
 			projectDirPath = "";
@@ -212,6 +224,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				50F7FD55300FB5DF00000B92 /* apollo-codegen-config.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -578,6 +591,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		50F7FD51300FB4A600000B92 /* XCRemoteSwiftPackageReference "apollo-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/apollographql/apollo-ios.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.2.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		50F7FD52300FB4A600000B92 /* Apollo */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 50F7FD51300FB4A600000B92 /* XCRemoteSwiftPackageReference "apollo-ios" */;
+			productName = Apollo;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 50F7FD13300FB32900000B92 /* Project object */;
 }

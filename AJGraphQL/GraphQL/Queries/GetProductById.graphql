@@ -1,0 +1,74 @@
+query GetProductBy($id: ID!) {
+    product(id: $id) {
+                id
+                databaseId
+                name
+                description
+                shortDescription
+                slug
+                type
+                image {
+                    sourceUrl
+                    altText
+                }
+                ... on SimpleProduct {
+                    price
+                    stockStatus
+                }
+                ... on VariableProduct {
+                    price
+                    stockStatus
+                }
+                related(first: 4) {
+                    nodes {
+                        id
+                        image {
+                            sourceUrl
+                            altText
+                        }
+                        name
+                        databaseId
+                        ... on SimpleProduct {
+                            databaseId
+                            id
+                            name
+                            price
+                            stockStatus
+                        }
+                        ... on VariableProduct {
+                            databaseId
+                            id
+                            name
+                            price
+                            stockStatus
+                        }
+                    }
+                }
+                productCategories {
+                    nodes {
+
+                        display
+                        id
+                        name
+                        productCategoryId
+                    }
+                }
+                galleryImages {
+                    edges {
+                        node {
+                            altText
+                            sourceUrl
+                        }
+                    }
+                }
+                productDetails {
+                    customChapterOrder
+                    materialsCare
+                    shippingReturns
+                    fieldGroupName
+                }
+            }
+        }
+        
+
+
