@@ -4,7 +4,7 @@
 import ApolloAPI
 
 extension AJGraphQL.Interfaces {
-  /// Content that can exist in a parent-child structure. Provides fields for navigating up (parent) and down (children) through the hierarchy.
+  /// Content that can exist in a parent-child structure. Provides Fragment for navigating up (parent) and down (children) through the hierarchy.
   nonisolated static let HierarchicalNode = ApolloAPI.Interface(
     name: "HierarchicalNode",
     keyFields: nil,

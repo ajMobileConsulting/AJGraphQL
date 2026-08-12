@@ -4,7 +4,7 @@
 import ApolloAPI
 
 extension AJGraphQL.Interfaces {
-  /// Provides access to fields of the &quot;ProductDetails&quot; ACF Field Group via the &quot;productDetails&quot; field
+  /// Provides access to Fragment of the &quot;ProductDetails&quot; ACF Field Group via the &quot;productDetails&quot; field
   nonisolated static let WithAcfProductDetails = ApolloAPI.Interface(
     name: "WithAcfProductDetails",
     keyFields: nil,

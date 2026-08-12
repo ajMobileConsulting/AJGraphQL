@@ -1,0 +1,18 @@
+fragment ProductCardFragment on Product {
+    id
+    databaseId
+    name
+    slug
+    type
+    image {
+        ...MediaItemFragment
+    }
+    ... on SimpleProduct {
+        price
+        stockStatus
+    }
+    ... on VariableProduct {
+        price
+        stockStatus
+    }
+}

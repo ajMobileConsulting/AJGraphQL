@@ -1,0 +1,4 @@
+fragment MediaItemFragment on MediaItem {
+    sourceUrl
+    altText
+}

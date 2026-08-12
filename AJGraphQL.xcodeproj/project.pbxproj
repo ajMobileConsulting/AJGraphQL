@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		50F7097230106BAC00000B92 /* SwiftSoup in Frameworks */ = {isa = PBXBuildFile; productRef = 50F7097130106BAC00000B92 /* SwiftSoup */; };
 		50F7FD53300FB4A600000B92 /* Apollo in Frameworks */ = {isa = PBXBuildFile; productRef = 50F7FD52300FB4A600000B92 /* Apollo */; };
 		50F7FD55300FB5DF00000B92 /* apollo-codegen-config.json in Resources */ = {isa = PBXBuildFile; fileRef = 50F7FD54300FB5DF00000B92 /* apollo-codegen-config.json */; };
 /* End PBXBuildFile section */
@@ -59,6 +60,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				50F7FD53300FB4A600000B92 /* Apollo in Frameworks */,
+				50F7097230106BAC00000B92 /* SwiftSoup in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -121,6 +123,7 @@
 			name = AJGraphQL;
 			packageProductDependencies = (
 				50F7FD52300FB4A600000B92 /* Apollo */,
+				50F7097130106BAC00000B92 /* SwiftSoup */,
 			);
 			productName = AJGraphQL;
 			productReference = 50F7FD1B300FB32900000B92 /* AJGraphQL.app */;
@@ -206,6 +209,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				50F7FD51300FB4A600000B92 /* XCRemoteSwiftPackageReference "apollo-ios" */,
+				50F7097030106BAC00000B92 /* XCRemoteSwiftPackageReference "SwiftSoup" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 50F7FD1C300FB32900000B92 /* Products */;
@@ -593,6 +597,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		50F7097030106BAC00000B92 /* XCRemoteSwiftPackageReference "SwiftSoup" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/scinfu/SwiftSoup.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.13.6;
+			};
+		};
 		50F7FD51300FB4A600000B92 /* XCRemoteSwiftPackageReference "apollo-ios" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/apollographql/apollo-ios.git";
@@ -604,6 +616,11 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		50F7097130106BAC00000B92 /* SwiftSoup */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 50F7097030106BAC00000B92 /* XCRemoteSwiftPackageReference "SwiftSoup" */;
+			productName = SwiftSoup;
+		};
 		50F7FD52300FB4A600000B92 /* Apollo */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 50F7FD51300FB4A600000B92 /* XCRemoteSwiftPackageReference "apollo-ios" */;

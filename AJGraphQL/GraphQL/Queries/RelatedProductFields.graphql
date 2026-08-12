@@ -1,0 +1,16 @@
+fragment RelatedProductFragment on Product {
+    id
+    databaseId
+    name
+    image {
+        ...MediaItemFragment
+    }
+    ... on SimpleProduct {
+        price
+        stockStatus
+    }
+    ... on VariableProduct {
+        price
+        stockStatus
+    }
+}

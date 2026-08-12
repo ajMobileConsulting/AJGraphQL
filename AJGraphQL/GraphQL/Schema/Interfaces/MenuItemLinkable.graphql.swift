@@ -4,7 +4,7 @@
 import ApolloAPI
 
 extension AJGraphQL.Interfaces {
-  /// Content that can be referenced by navigation menu items. Provides the essential fields needed to create links within navigation structures.
+  /// Content that can be referenced by navigation menu items. Provides the essential Fragment needed to create links within navigation structures.
   nonisolated static let MenuItemLinkable = ApolloAPI.Interface(
     name: "MenuItemLinkable",
     keyFields: nil,

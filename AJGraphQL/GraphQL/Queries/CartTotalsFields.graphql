@@ -1,0 +1,8 @@
+fragment CartTotalsFragment on Cart {
+    isEmpty
+    contentsTotal
+    subtotal
+    subtotalTax
+    total
+    totalTax
+}

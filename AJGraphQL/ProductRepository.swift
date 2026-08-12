@@ -42,6 +42,7 @@ final class ProductRepository {
                 hasPreviousPage: pageInfo.hasPreviousPage
             )
         } else {
+            print("If let failed <><")
             return Page(
                 itmes: [],
                 endCurcor: "",

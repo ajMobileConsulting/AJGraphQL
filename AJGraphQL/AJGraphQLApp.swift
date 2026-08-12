@@ -9,9 +9,12 @@ import SwiftUI
 
 @main
 struct AJGraphQLApp: App {
+    @StateObject var coordinator = Coordinator()
+    
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environmentObject(coordinator)
         }
     }
 }

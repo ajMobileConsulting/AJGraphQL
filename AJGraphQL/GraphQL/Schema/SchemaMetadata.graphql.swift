@@ -28,6 +28,9 @@ extension AJGraphQL {
     static let configuration: any ApolloAPI.SchemaConfiguration.Type = SchemaConfiguration.self
 
     private static let objectTypeMap: [String: ApolloAPI.Object] = [
+      "AddToCartPayload": AJGraphQL.Objects.AddToCartPayload,
+      "Cart": AJGraphQL.Objects.Cart,
+      "CartFee": AJGraphQL.Objects.CartFee,
       "CartItemToProductConnectionEdge": AJGraphQL.Objects.CartItemToProductConnectionEdge,
       "CartItemToProductVariationConnectionEdge": AJGraphQL.Objects.CartItemToProductVariationConnectionEdge,
       "CartToCartItemConnection": AJGraphQL.Objects.CartToCartItemConnection,
@@ -324,7 +327,6 @@ extension AJGraphQL {
       "ProductCategoryToProductConnectionEdge": AJGraphQL.Objects.ProductCategoryToProductConnectionEdge,
       "ProductCategoryToProductConnectionPageInfo": AJGraphQL.Objects.ProductCategoryToProductConnectionPageInfo,
       "ProductCategoryToTaxonomyConnectionEdge": AJGraphQL.Objects.ProductCategoryToTaxonomyConnectionEdge,
-      "ProductDetails": AJGraphQL.Objects.ProductDetails,
       "ProductTag": AJGraphQL.Objects.ProductTag,
       "ProductTagToContentNodeConnection": AJGraphQL.Objects.ProductTagToContentNodeConnection,
       "ProductTagToContentNodeConnectionEdge": AJGraphQL.Objects.ProductTagToContentNodeConnectionEdge,
@@ -428,6 +430,8 @@ extension AJGraphQL {
       "ProductWithVariationsToProductVariationConnectionEdge": AJGraphQL.Objects.ProductWithVariationsToProductVariationConnectionEdge,
       "ProductWithVariationsToProductVariationConnectionPageInfo": AJGraphQL.Objects.ProductWithVariationsToProductVariationConnectionPageInfo,
       "Refund": AJGraphQL.Objects.Refund,
+      "RemoveItemsFromCartPayload": AJGraphQL.Objects.RemoveItemsFromCartPayload,
+      "RootMutation": AJGraphQL.Objects.RootMutation,
       "RootQuery": AJGraphQL.Objects.RootQuery,
       "RootQueryToCategoryConnection": AJGraphQL.Objects.RootQueryToCategoryConnection,
       "RootQueryToCategoryConnectionEdge": AJGraphQL.Objects.RootQueryToCategoryConnectionEdge,

@@ -1,0 +1,25 @@
+fragment CartLineItemFragment on CartItem {
+    key
+    quantity
+    subtotal
+    subtotalTax
+    tax
+    total
+    product {
+        node {
+            ...ProductCardFragment
+        }
+    }
+    variation {
+        node {
+            databaseId
+            name
+            attributes {
+                nodes {
+                    name
+                    value
+                }
+            }
+        }
+    }
+}

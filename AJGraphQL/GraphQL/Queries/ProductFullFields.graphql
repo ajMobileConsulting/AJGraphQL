@@ -1,0 +1,18 @@
+fragment ProductFullFragment on Product {
+    ...ProductCardFragment
+    description
+    shortDescription
+    galleryImages {
+        edges {
+            node {
+                ...MediaItemFragment
+            }
+        }
+    }
+   # productDetails {
+   #     customChapterOrder
+   #     materialsCare
+   #     shippingReturns
+   #     fieldGroupName
+   # }
+}

@@ -1,0 +1,29 @@
+query GetCart {
+    cart(recalculateTotals: true) {
+        ...CartTotalsFragment
+        chosenShippingMethods
+        contentsTax
+        discountTax
+        discountTotal
+        displayPricesIncludeTax
+        feeTax
+        feeTotal
+        needsShippingAddress
+        shippingTax
+        shippingTotal
+        fees {
+            amount
+            id
+            name
+            taxClass
+            taxable
+            total
+        }
+        contents {
+            itemCount
+            nodes {
+                ...CartLineItemFragment
+            }
+        }
+    }
+}

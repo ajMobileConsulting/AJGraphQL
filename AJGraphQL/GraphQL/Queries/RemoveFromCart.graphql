@@ -1,0 +1,10 @@
+mutation RemoveItemsFromCart($keys: [ID]!) {
+    removeItemsFromCart(input: { keys: $keys }) {
+        cartItems {
+            key
+        }
+        cart {
+            ...CartTotalsFragment
+        }
+    }
+}

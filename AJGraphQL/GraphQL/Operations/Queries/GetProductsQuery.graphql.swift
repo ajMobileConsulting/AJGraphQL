@@ -9,7 +9,8 @@ extension AJGraphQL {
     static let operationName: String = "GetProducts"
     static let operationDocument: ApolloAPI.OperationDocument = .init(
       definition: .init(
-        #"query GetProducts($first: Int!, $after: String) { products(first: $first, after: $after) { __typename edges { __typename node { __typename id databaseId name description shortDescription slug type image { __typename sourceUrl altText } ... on SimpleProduct { price stockStatus } ... on VariableProduct { price stockStatus } galleryImages { __typename edges { __typename node { __typename altText sourceUrl } } } productDetails { __typename customChapterOrder materialsCare shippingReturns fieldGroupName } } } found pageInfo { __typename endCursor hasNextPage hasPreviousPage startCursor } } }"#
+        #"query GetProducts($first: Int!, $after: String) { products(first: $first, after: $after) { __typename edges { __typename node { __typename ...ProductFullFragment } } found pageInfo { __typename endCursor hasNextPage hasPreviousPage startCursor } } }"#,
+        fragments: [MediaItemFragment.self, ProductCardFragment.self, ProductFullFragment.self]
       ))
 
     public var first: Int32
@@ -100,249 +101,164 @@ extension AJGraphQL {
             static var __parentType: any ApolloAPI.ParentType { AJGraphQL.Interfaces.Product }
             static var __selections: [ApolloAPI.Selection] { [
               .field("__typename", String.self),
-              .field("id", AJGraphQL.ID.self),
-              .field("databaseId", Int.self),
-              .field("name", String?.self),
-              .field("description", String?.self),
-              .field("shortDescription", String?.self),
-              .field("slug", String?.self),
-              .field("type", GraphQLEnum<AJGraphQL.ProductTypesEnum>?.self),
-              .field("image", Image?.self),
-              .field("galleryImages", GalleryImages?.self),
-              .field("productDetails", ProductDetails?.self),
-              .inlineFragment(AsSimpleProduct.self),
-              .inlineFragment(AsVariableProduct.self),
+              .fragment(ProductFullFragment.self),
             ] }
             static var __fulfilledFragments: [any ApolloAPI.SelectionSet.Type] { [
-              GetProductsQuery.Data.Products.Edge.Node.self
+              GetProductsQuery.Data.Products.Edge.Node.self,
+              ProductFullFragment.self,
+              ProductCardFragment.self
             ] }
 
+            /// Product description
+            var description: String? { __data["description"] }
+            /// Product short description
+            var shortDescription: String? { __data["shortDescription"] }
+            /// Connection between the Product type and the MediaItem type
+            var galleryImages: GalleryImages? { __data["galleryImages"] }
             /// The globally unique identifier of the product object.
             var id: AJGraphQL.ID { __data["id"] }
             /// Product or variation ID
             var databaseId: Int { __data["databaseId"] }
             /// Product name
             var name: String? { __data["name"] }
-            /// Product description
-            var description: String? { __data["description"] }
-            /// Product short description
-            var shortDescription: String? { __data["shortDescription"] }
             /// Product slug
             var slug: String? { __data["slug"] }
             /// Product type
             var type: GraphQLEnum<AJGraphQL.ProductTypesEnum>? { __data["type"] }
             /// Main image
             var image: Image? { __data["image"] }
-            /// Connection between the Product type and the MediaItem type
-            var galleryImages: GalleryImages? { __data["galleryImages"] }
-            /// Fields of the ProductDetails ACF Field Group
-            var productDetails: ProductDetails? { __data["productDetails"] }
 
             var asSimpleProduct: AsSimpleProduct? { _asInlineFragment() }
             var asVariableProduct: AsVariableProduct? { _asInlineFragment() }
 
-            /// Products.Edge.Node.Image
-            ///
-            /// Parent Type: `MediaItem`
-            nonisolated struct Image: AJGraphQL.SelectionSet {
+            struct Fragments: FragmentContainer {
               let __data: DataDict
               init(_dataDict: DataDict) { __data = _dataDict }
 
-              static var __parentType: any ApolloAPI.ParentType { AJGraphQL.Objects.MediaItem }
-              static var __selections: [ApolloAPI.Selection] { [
-                .field("__typename", String.self),
-                .field("sourceUrl", String?.self),
-                .field("altText", String?.self),
-              ] }
-              static var __fulfilledFragments: [any ApolloAPI.SelectionSet.Type] { [
-                GetProductsQuery.Data.Products.Edge.Node.Image.self
-              ] }
-
-              /// Url of the mediaItem
-              var sourceUrl: String? { __data["sourceUrl"] }
-              /// Alternative text to display when resource is not displayed
-              var altText: String? { __data["altText"] }
+              var productFullFragment: ProductFullFragment { _toFragment() }
+              var productCardFragment: ProductCardFragment { _toFragment() }
             }
 
-            /// Products.Edge.Node.GalleryImages
-            ///
-            /// Parent Type: `ProductToMediaItemConnection`
-            nonisolated struct GalleryImages: AJGraphQL.SelectionSet {
-              let __data: DataDict
-              init(_dataDict: DataDict) { __data = _dataDict }
+            typealias GalleryImages = ProductFullFragment.GalleryImages
 
-              static var __parentType: any ApolloAPI.ParentType { AJGraphQL.Objects.ProductToMediaItemConnection }
-              static var __selections: [ApolloAPI.Selection] { [
-                .field("__typename", String.self),
-                .field("edges", [Edge].self),
-              ] }
-              static var __fulfilledFragments: [any ApolloAPI.SelectionSet.Type] { [
-                GetProductsQuery.Data.Products.Edge.Node.GalleryImages.self
-              ] }
-
-              /// Edges for the ProductToMediaItemConnection connection
-              var edges: [Edge] { __data["edges"] }
-
-              /// Products.Edge.Node.GalleryImages.Edge
-              ///
-              /// Parent Type: `ProductToMediaItemConnectionEdge`
-              nonisolated struct Edge: AJGraphQL.SelectionSet {
-                let __data: DataDict
-                init(_dataDict: DataDict) { __data = _dataDict }
-
-                static var __parentType: any ApolloAPI.ParentType { AJGraphQL.Objects.ProductToMediaItemConnectionEdge }
-                static var __selections: [ApolloAPI.Selection] { [
-                  .field("__typename", String.self),
-                  .field("node", Node.self),
-                ] }
-                static var __fulfilledFragments: [any ApolloAPI.SelectionSet.Type] { [
-                  GetProductsQuery.Data.Products.Edge.Node.GalleryImages.Edge.self
-                ] }
-
-                /// The item at the end of the edge
-                var node: Node { __data["node"] }
-
-                /// Products.Edge.Node.GalleryImages.Edge.Node
-                ///
-                /// Parent Type: `MediaItem`
-                nonisolated struct Node: AJGraphQL.SelectionSet {
-                  let __data: DataDict
-                  init(_dataDict: DataDict) { __data = _dataDict }
-
-                  static var __parentType: any ApolloAPI.ParentType { AJGraphQL.Objects.MediaItem }
-                  static var __selections: [ApolloAPI.Selection] { [
-                    .field("__typename", String.self),
-                    .field("altText", String?.self),
-                    .field("sourceUrl", String?.self),
-                  ] }
-                  static var __fulfilledFragments: [any ApolloAPI.SelectionSet.Type] { [
-                    GetProductsQuery.Data.Products.Edge.Node.GalleryImages.Edge.Node.self
-                  ] }
-
-                  /// Alternative text to display when resource is not displayed
-                  var altText: String? { __data["altText"] }
-                  /// Url of the mediaItem
-                  var sourceUrl: String? { __data["sourceUrl"] }
-                }
-              }
-            }
-
-            /// Products.Edge.Node.ProductDetails
-            ///
-            /// Parent Type: `ProductDetails`
-            nonisolated struct ProductDetails: AJGraphQL.SelectionSet {
-              let __data: DataDict
-              init(_dataDict: DataDict) { __data = _dataDict }
-
-              static var __parentType: any ApolloAPI.ParentType { AJGraphQL.Objects.ProductDetails }
-              static var __selections: [ApolloAPI.Selection] { [
-                .field("__typename", String.self),
-                .field("customChapterOrder", String?.self),
-                .field("materialsCare", String?.self),
-                .field("shippingReturns", String?.self),
-                .field("fieldGroupName", String?.self),
-              ] }
-              static var __fulfilledFragments: [any ApolloAPI.SelectionSet.Type] { [
-                GetProductsQuery.Data.Products.Edge.Node.ProductDetails.self
-              ] }
-
-              /// Field of the &quot;textarea&quot; Field Type added to the schema as part of the &quot;ProductDetails&quot; Field Group
-              var customChapterOrder: String? { __data["customChapterOrder"] }
-              /// Field of the &quot;textarea&quot; Field Type added to the schema as part of the &quot;ProductDetails&quot; Field Group
-              var materialsCare: String? { __data["materialsCare"] }
-              /// Field of the &quot;textarea&quot; Field Type added to the schema as part of the &quot;ProductDetails&quot; Field Group
-              var shippingReturns: String? { __data["shippingReturns"] }
-              /// The name of the field group
-              @available(*, deprecated, message: "Use __typename instead")
-              var fieldGroupName: String? { __data["fieldGroupName"] }
-            }
+            typealias Image = ProductCardFragment.Image
 
             /// Products.Edge.Node.AsSimpleProduct
             ///
             /// Parent Type: `SimpleProduct`
-            nonisolated struct AsSimpleProduct: AJGraphQL.InlineFragment {
+            nonisolated struct AsSimpleProduct: AJGraphQL.InlineFragment, ApolloAPI.CompositeInlineFragment {
               let __data: DataDict
               init(_dataDict: DataDict) { __data = _dataDict }
 
               typealias RootEntityType = GetProductsQuery.Data.Products.Edge.Node
               static var __parentType: any ApolloAPI.ParentType { AJGraphQL.Objects.SimpleProduct }
-              static var __selections: [ApolloAPI.Selection] { [
-                .field("price", String?.self),
-                .field("stockStatus", GraphQLEnum<AJGraphQL.StockStatusEnum>?.self),
+              static var __mergedSources: [any ApolloAPI.SelectionSet.Type] { [
+                GetProductsQuery.Data.Products.Edge.Node.self,
+                ProductFullFragment.self,
+                ProductCardFragment.self,
+                ProductCardFragment.AsSimpleProduct.self
               ] }
               static var __fulfilledFragments: [any ApolloAPI.SelectionSet.Type] { [
                 GetProductsQuery.Data.Products.Edge.Node.self,
-                GetProductsQuery.Data.Products.Edge.Node.AsSimpleProduct.self
+                GetProductsQuery.Data.Products.Edge.Node.AsSimpleProduct.self,
+                ProductFullFragment.self,
+                ProductCardFragment.self,
+                ProductCardFragment.AsSimpleProduct.self
               ] }
 
-              /// Product&#039;s active price
-              var price: String? { __data["price"] }
-              /// Product stock status
-              var stockStatus: GraphQLEnum<AJGraphQL.StockStatusEnum>? { __data["stockStatus"] }
+              /// Product description
+              var description: String? { __data["description"] }
+              /// Product short description
+              var shortDescription: String? { __data["shortDescription"] }
+              /// Connection between the Product type and the MediaItem type
+              var galleryImages: GalleryImages? { __data["galleryImages"] }
               /// The globally unique identifier of the product object.
               var id: AJGraphQL.ID { __data["id"] }
               /// Product or variation ID
               var databaseId: Int { __data["databaseId"] }
               /// Product name
               var name: String? { __data["name"] }
-              /// Product description
-              var description: String? { __data["description"] }
-              /// Product short description
-              var shortDescription: String? { __data["shortDescription"] }
               /// Product slug
               var slug: String? { __data["slug"] }
               /// Product type
               var type: GraphQLEnum<AJGraphQL.ProductTypesEnum>? { __data["type"] }
               /// Main image
               var image: Image? { __data["image"] }
-              /// Connection between the Product type and the MediaItem type
-              var galleryImages: GalleryImages? { __data["galleryImages"] }
-              /// Fields of the ProductDetails ACF Field Group
-              var productDetails: ProductDetails? { __data["productDetails"] }
+              /// Product&#039;s active price
+              var price: String? { __data["price"] }
+              /// Product stock status
+              var stockStatus: GraphQLEnum<AJGraphQL.StockStatusEnum>? { __data["stockStatus"] }
+
+              struct Fragments: FragmentContainer {
+                let __data: DataDict
+                init(_dataDict: DataDict) { __data = _dataDict }
+
+                var productFullFragment: ProductFullFragment { _toFragment() }
+                var productCardFragment: ProductCardFragment { _toFragment() }
+              }
+
+              typealias GalleryImages = ProductFullFragment.GalleryImages
+
+              typealias Image = ProductCardFragment.Image
             }
 
             /// Products.Edge.Node.AsVariableProduct
             ///
             /// Parent Type: `VariableProduct`
-            nonisolated struct AsVariableProduct: AJGraphQL.InlineFragment {
+            nonisolated struct AsVariableProduct: AJGraphQL.InlineFragment, ApolloAPI.CompositeInlineFragment {
               let __data: DataDict
               init(_dataDict: DataDict) { __data = _dataDict }
 
               typealias RootEntityType = GetProductsQuery.Data.Products.Edge.Node
               static var __parentType: any ApolloAPI.ParentType { AJGraphQL.Objects.VariableProduct }
-              static var __selections: [ApolloAPI.Selection] { [
-                .field("price", String?.self),
-                .field("stockStatus", GraphQLEnum<AJGraphQL.StockStatusEnum>?.self),
+              static var __mergedSources: [any ApolloAPI.SelectionSet.Type] { [
+                GetProductsQuery.Data.Products.Edge.Node.self,
+                ProductFullFragment.self,
+                ProductCardFragment.self,
+                ProductCardFragment.AsVariableProduct.self
               ] }
               static var __fulfilledFragments: [any ApolloAPI.SelectionSet.Type] { [
                 GetProductsQuery.Data.Products.Edge.Node.self,
-                GetProductsQuery.Data.Products.Edge.Node.AsVariableProduct.self
+                GetProductsQuery.Data.Products.Edge.Node.AsVariableProduct.self,
+                ProductFullFragment.self,
+                ProductCardFragment.self,
+                ProductCardFragment.AsVariableProduct.self
               ] }
 
-              /// Product&#039;s active price
-              var price: String? { __data["price"] }
-              /// Product stock status
-              var stockStatus: GraphQLEnum<AJGraphQL.StockStatusEnum>? { __data["stockStatus"] }
+              /// Product description
+              var description: String? { __data["description"] }
+              /// Product short description
+              var shortDescription: String? { __data["shortDescription"] }
+              /// Connection between the Product type and the MediaItem type
+              var galleryImages: GalleryImages? { __data["galleryImages"] }
               /// The globally unique identifier of the product object.
               var id: AJGraphQL.ID { __data["id"] }
               /// Product or variation ID
               var databaseId: Int { __data["databaseId"] }
               /// Product name
               var name: String? { __data["name"] }
-              /// Product description
-              var description: String? { __data["description"] }
-              /// Product short description
-              var shortDescription: String? { __data["shortDescription"] }
               /// Product slug
               var slug: String? { __data["slug"] }
               /// Product type
               var type: GraphQLEnum<AJGraphQL.ProductTypesEnum>? { __data["type"] }
               /// Main image
               var image: Image? { __data["image"] }
-              /// Connection between the Product type and the MediaItem type
-              var galleryImages: GalleryImages? { __data["galleryImages"] }
-              /// Fields of the ProductDetails ACF Field Group
-              var productDetails: ProductDetails? { __data["productDetails"] }
+              /// Product&#039;s active price
+              var price: String? { __data["price"] }
+              /// Product stock status
+              var stockStatus: GraphQLEnum<AJGraphQL.StockStatusEnum>? { __data["stockStatus"] }
+
+              struct Fragments: FragmentContainer {
+                let __data: DataDict
+                init(_dataDict: DataDict) { __data = _dataDict }
+
+                var productFullFragment: ProductFullFragment { _toFragment() }
+                var productCardFragment: ProductCardFragment { _toFragment() }
+              }
+
+              typealias GalleryImages = ProductFullFragment.GalleryImages
+
+              typealias Image = ProductCardFragment.Image
             }
           }
         }

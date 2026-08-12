@@ -4,7 +4,7 @@
 import ApolloAPI
 
 extension AJGraphQL.Interfaces {
-  /// Content that can be attributed to a specific user. Provides fields for accessing the author&#039;s information and establishing content ownership.
+  /// Content that can be attributed to a specific user. Provides Fragment for accessing the author&#039;s information and establishing content ownership.
   nonisolated static let NodeWithAuthor = ApolloAPI.Interface(
     name: "NodeWithAuthor",
     keyFields: nil,

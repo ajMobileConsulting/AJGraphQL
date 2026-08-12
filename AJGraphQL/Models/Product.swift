@@ -52,6 +52,7 @@ struct Product: Identifiable {
     let stockStatus: ProductStockStatus?
     let galleryImages: [String]
     let related: [RelatedProducts]
+    let productCategories: [String]
 }
 
 extension Product {
@@ -61,7 +62,7 @@ extension Product {
         self.id = product.id
         self.databaseId = product.databaseId
         self.name = product.name ?? ""
-        self.description = product.description ?? ""
+        self.description = HTMLTextExtractor.plainTextLines(from: product.description ?? "").joined(separator: "\n")
         self.shortDescription = product.shortDescription ?? ""
         self.slug = product.slug ?? ""
         self.imageUrl = product.image?.sourceUrl ?? ""
@@ -93,7 +94,10 @@ extension Product {
         
         if let relatedProducts = product.related {
             for product in relatedProducts.nodes {
-                if let product = product.asSimpleProduct {
+                guard let relatedProductFragment = product.asProduct?.fragments.relatedProductFragment else {
+                    continue
+                }
+                if let product = relatedProductFragment.asSimpleProduct {
                     relatedProductsArray.append(
                         RelatedProducts(
                             id: product.id,
@@ -105,7 +109,7 @@ extension Product {
                             stockStatus: .init(stockStatus: product.stockStatus?.value ?? .outOfStock)
                         )
                     )
-                } else if let product = product.asVariableProduct {
+                } else if let product = relatedProductFragment.asVariableProduct {
                     relatedProductsArray.append(
                         RelatedProducts(
                             id: product.id,
@@ -124,7 +128,7 @@ extension Product {
         } else {
             self.related = []
         }
-
+        self.productCategories = product.productCategories?.nodes.compactMap { $0 }.map { $0.name ?? "" } ?? []
     }
     
         init(
@@ -133,7 +137,7 @@ extension Product {
             self.id = product.id
             self.databaseId = product.databaseId
             self.name = product.name ?? ""
-            self.description = product.description ?? ""
+            self.description = HTMLTextExtractor.plainTextLines(from: product.description ?? "").joined(separator: "\n")
             self.shortDescription = product.shortDescription ?? ""
             self.slug = product.slug ?? ""
             self.imageUrl = product.image?.sourceUrl ?? ""
@@ -163,5 +167,39 @@ extension Product {
             
             // This Query doesn't have related only used for product details 
             self.related = []
+            self.productCategories = []
         }
+    
+    init?(product: AJGraphQL.CartLineItemFragment.Product?) {
+        guard let node = product?.node else { return nil }
+        self.id = node.id
+        self.databaseId = node.databaseId
+        self.name = node.name ?? ""
+        self.description = ""
+        self.shortDescription = ""
+        self.slug = node.slug ?? ""
+        self.imageUrl = node.image?.sourceUrl ?? ""
+        self.imageAltText = node.image?.altText ?? ""
+        self.galleryImages = []
+        self.related = []
+        self.productCategories = []
+
+        if let simpleProduct = node.asSimpleProduct {
+            self.price = simpleProduct.price ?? ""
+            self.type = .simple
+            self.stockStatus = .init(
+                stockStatus: simpleProduct.stockStatus?.value ?? .outOfStock
+            )
+        } else if let variableProduct = node.asVariableProduct {
+            self.price = variableProduct.price ?? ""
+            self.type = .variable
+            self.stockStatus = .init(
+                stockStatus: variableProduct.stockStatus?.value ?? .outOfStock
+            )
+        } else {
+            self.price = ""
+            self.type = .unknown
+            self.stockStatus = .outOfStock
+        }
+    }
 }

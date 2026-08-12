@@ -19,9 +19,9 @@ directive @import(
 """Attach extra information to a given type."""
 directive @typePolicy(
   """
-  A selection set containing fields used to compute the cache key of an object. Referenced fields must have non-nullable scalar types. Order is important.
+  A selection set containing Fragment used to compute the cache key of an object. Referenced Fragment must have non-nullable scalar types. Order is important.
   """
-  keyFields: String!
+  keyFragment: String!
 ) on OBJECT | INTERFACE
 
 """
@@ -31,7 +31,7 @@ directive @fieldPolicy(
   """The field you are setting the @fieldPolicy for."""
   forField: String!
 
-  """Set of fields used to compute the cache key."""
+  """Set of Fragment used to compute the cache key."""
   keyArgs: String!
 ) repeatable on OBJECT | INTERFACE
 
@@ -446,7 +446,7 @@ type RootQuery {
     where: RootQueryToCustomerConnectionWhereArgs
   ): RootQueryToCustomerConnection
 
-  """Fields of the &#039;DiscussionSettings&#039; settings group"""
+  """Fragment of the &#039;DiscussionSettings&#039; settings group"""
   discussionSettings: DiscussionSettings
 
   """A external product object"""
@@ -458,7 +458,7 @@ type RootQuery {
     idType: ProductIdTypeEnum
   ): ExternalProduct @deprecated(reason: "Use &quot;product&quot; instead.")
 
-  """Fields of the &#039;GeneralSettings&#039; settings group"""
+  """Fragment of the &#039;GeneralSettings&#039; settings group"""
   generalSettings: GeneralSettings
 
   """A grouped product object"""
@@ -499,7 +499,7 @@ type RootQuery {
     Get the mediaItem by its slug (only available for non-hierarchical types)
     """
     slug: String
-  ): MediaItem @deprecated(reason: "Deprecated in favor of using the single entry point for this type with ID and IDType fields. For example, instead of postBy( id: &quot;&quot; ), use post(id: &quot;&quot; idType: &quot;&quot;)")
+  ): MediaItem @deprecated(reason: "Deprecated in favor of using the single entry point for this type with ID and IDType Fragment. For example, instead of postBy( id: &quot;&quot; ), use post(id: &quot;&quot; idType: &quot;&quot;)")
 
   """Connection between the RootQuery type and the mediaItem type"""
   mediaItems(
@@ -719,7 +719,7 @@ type RootQuery {
 
     """Get the page by its uri"""
     uri: String
-  ): Page @deprecated(reason: "Deprecated in favor of using the single entry point for this type with ID and IDType fields. For example, instead of postBy( id: &quot;&quot; ), use post(id: &quot;&quot; idType: &quot;&quot;)")
+  ): Page @deprecated(reason: "Deprecated in favor of using the single entry point for this type with ID and IDType Fragment. For example, instead of postBy( id: &quot;&quot; ), use post(id: &quot;&quot; idType: &quot;&quot;)")
 
   """Connection between the RootQuery type and the page type"""
   pages(
@@ -820,7 +820,7 @@ type RootQuery {
 
     """Get the post by its slug (only available for non-hierarchical types)"""
     slug: String
-  ): Post @deprecated(reason: "Deprecated in favor of using the single entry point for this type with ID and IDType fields. For example, instead of postBy( id: &quot;&quot; ), use post(id: &quot;&quot; idType: &quot;&quot;)")
+  ): Post @deprecated(reason: "Deprecated in favor of using the single entry point for this type with ID and IDType Fragment. For example, instead of postBy( id: &quot;&quot; ), use post(id: &quot;&quot; idType: &quot;&quot;)")
 
   """A 0bject"""
   postFormat(
@@ -1082,7 +1082,7 @@ type RootQuery {
     where: RootQueryToProductUnionConnectionWhereArgs
   ): RootQueryToProductUnionConnection
 
-  """Fields of the &#039;ReadingSettings&#039; settings group"""
+  """Fragment of the &#039;ReadingSettings&#039; settings group"""
   readingSettings: ReadingSettings
 
   """A refund object"""
@@ -1552,7 +1552,7 @@ type RootQuery {
     group: String!
   ): [WCSetting]
 
-  """Fields of the &#039;WritingSettings&#039; settings group"""
+  """Fragment of the &#039;WritingSettings&#039; settings group"""
   writingSettings: WritingSettings
 }
 
@@ -5396,7 +5396,7 @@ type MediaItem implements Node & ContentNode & UniformResourceIdentifiable & Dat
 }
 
 """
-Content that can be attributed to a specific user. Provides fields for accessing the author&#039;s information and establishing content ownership.
+Content that can be attributed to a specific user. Provides Fragment for accessing the author&#039;s information and establishing content ownership.
 """
 interface NodeWithAuthor implements Node {
   """Connection between the NodeWithAuthor type and the User type"""
@@ -5424,7 +5424,7 @@ type NodeWithAuthorToUserConnectionEdge implements OneToOneConnection & Edge & U
 }
 
 """
-Content that can be organized in a parent-child structure. Provides fields for navigating up and down the hierarchy and maintaining structured relationships.
+Content that can be organized in a parent-child structure. Provides Fragment for navigating up and down the hierarchy and maintaining structured relationships.
 """
 interface HierarchicalContentNode implements Node & ContentNode & UniformResourceIdentifiable & DatabaseIdentifier & HierarchicalNode {
   """
@@ -5617,7 +5617,7 @@ interface HierarchicalContentNode implements Node & ContentNode & UniformResourc
 }
 
 """
-Content that can exist in a parent-child structure. Provides fields for navigating up (parent) and down (children) through the hierarchy.
+Content that can exist in a parent-child structure. Provides Fragment for navigating up (parent) and down (children) through the hierarchy.
 """
 interface HierarchicalNode implements Node & DatabaseIdentifier {
   """The unique identifier stored in the database"""
@@ -7559,7 +7559,7 @@ type Post implements Node & ContentNode & UniformResourceIdentifiable & Database
 }
 
 """
-Content that supports cross-site notifications when linked to by other sites. Includes fields for pingback status and linked URLs.
+Content that supports cross-site notifications when linked to by other sites. Includes Fragment for pingback status and linked URLs.
 """
 interface NodeWithTrackbacks implements Node {
   """The globally unique ID for the object"""
@@ -10679,7 +10679,7 @@ input ProductsOrderbyInput {
   order: OrderEnum
 }
 
-"""Fields to order the Products connection by"""
+"""Fragment to order the Products connection by"""
 enum ProductsOrderByEnum {
   """Order by publish date"""
   DATE
@@ -10926,7 +10926,7 @@ type MetaData {
 """
 The &quot;ProductDetails&quot; Field Group. Added to the Schema by &quot;WPGraphQL for ACF&quot;.
 """
-type ProductDetails implements ProductDetails_Fields & AcfFieldGroup & AcfFieldGroupFields {
+type ProductDetails implements ProductDetails_Fragment & AcfFieldGroup & AcfFieldGroupFragment {
   """
   Field of the &quot;textarea&quot; Field Type added to the schema as part of the &quot;ProductDetails&quot; Field Group
   """
@@ -26885,7 +26885,7 @@ input PostTypeOrderbyInput {
   order: OrderEnum
 }
 
-"""Fields to order the PostType connection by"""
+"""Fragment to order the PostType connection by"""
 enum PostTypeOrderByEnum {
   """Order by publish date"""
   DATE
@@ -27332,7 +27332,7 @@ input OrdersOrderbyInput {
   order: OrderEnum
 }
 
-"""Fields to order the Orders connection by"""
+"""Fragment to order the Orders connection by"""
 enum OrdersOrderByEnum {
   """Order by publish date"""
   DATE
@@ -33428,10 +33428,10 @@ type Template_Homepage implements ContentTemplate {
 }
 
 """
-Provides access to fields of the &quot;ProductDetails&quot; ACF Field Group via the &quot;productDetails&quot; field
+Provides access to Fragment of the &quot;ProductDetails&quot; ACF Field Group via the &quot;productDetails&quot; field
 """
 interface WithAcfProductDetails {
-  """Fields of the ProductDetails ACF Field Group"""
+  """Fragment of the ProductDetails ACF Field Group"""
   productDetails: ProductDetails
 }
 
@@ -33441,16 +33441,16 @@ interface AcfFieldGroup {
   fieldGroupName: String @deprecated(reason: "Use __typename instead")
 }
 
-"""Fields associated with an ACF Field Group"""
-interface AcfFieldGroupFields {
+"""Fragment associated with an ACF Field Group"""
+interface AcfFieldGroupFragment {
   """The name of the field group"""
   fieldGroupName: String @deprecated(reason: "Use __typename instead")
 }
 
 """
-Interface representing fields of the ACF &quot;ProductDetails&quot; Field Group
+Interface representing Fragment of the ACF &quot;ProductDetails&quot; Field Group
 """
-interface ProductDetails_Fields implements AcfFieldGroup & AcfFieldGroupFields {
+interface ProductDetails_Fragment implements AcfFieldGroup & AcfFieldGroupFragment {
   """
   Field of the &quot;textarea&quot; Field Type added to the schema as part of the &quot;ProductDetails&quot; Field Group
   """
@@ -33774,7 +33774,7 @@ interface UniformResourceIdentifiable implements Node {
 }
 
 """
-Base interface for content objects like posts, pages, and media items. Provides common fields available across these content types.
+Base interface for content objects like posts, pages, and media items. Provides common Fragment available across these content types.
 """
 interface ContentNode implements Node & UniformResourceIdentifiable {
   """Connection between the ContentNode type and the ContentType type"""
@@ -34157,7 +34157,7 @@ interface DownloadableProduct implements Node {
 }
 
 """
-Content field rendering options. Determines whether content fields are returned as raw data or with applied formatting and transformations. Default is RENDERED.
+Content field rendering options. Determines whether content Fragment are returned as raw data or with applied formatting and transformations. Default is RENDERED.
 """
 enum PostObjectFieldFormatEnum {
   """
@@ -35609,7 +35609,7 @@ interface NodeWithExcerpt implements Node {
 }
 
 """
-Content that can receive and display user-submitted comments. Provides fields for accessing comment counts and managing comment status.
+Content that can receive and display user-submitted comments. Provides Fragment for accessing comment counts and managing comment status.
 """
 interface NodeWithComments implements Node {
   """
@@ -35625,7 +35625,7 @@ interface NodeWithComments implements Node {
 }
 
 """
-Content that can be referenced by navigation menu items. Provides the essential fields needed to create links within navigation structures.
+Content that can be referenced by navigation menu items. Provides the essential Fragment needed to create links within navigation structures.
 """
 interface MenuItemLinkable implements Node & UniformResourceIdentifiable & DatabaseIdentifier {
   """The unique identifier stored in the database"""
@@ -36109,7 +36109,7 @@ interface Product implements Node & ContentNode & UniformResourceIdentifiable & 
     where: ProductToProductCategoryConnectionWhereArgs
   ): ProductToProductCategoryConnection
 
-  """Fields of the ProductDetails ACF Field Group"""
+  """Fragment of the ProductDetails ACF Field Group"""
   productDetails: ProductDetails
 
   """Connection between the Product type and the productTag type"""
@@ -39009,7 +39009,7 @@ type SimpleProduct implements Node & Product & ContentNode & UniformResourceIden
     where: ProductToProductCategoryConnectionWhereArgs
   ): ProductToProductCategoryConnection
 
-  """Fields of the ProductDetails ACF Field Group"""
+  """Fragment of the ProductDetails ACF Field Group"""
   productDetails: ProductDetails
 
   """The id field matches the WP_Post-&gt;ID field."""
@@ -40155,7 +40155,7 @@ type VariableProduct implements Node & Product & ContentNode & UniformResourceId
     where: ProductToProductCategoryConnectionWhereArgs
   ): ProductToProductCategoryConnection
 
-  """Fields of the ProductDetails ACF Field Group"""
+  """Fragment of the ProductDetails ACF Field Group"""
   productDetails: ProductDetails
 
   """The id field matches the WP_Post-&gt;ID field."""
@@ -41006,7 +41006,7 @@ type ExternalProduct implements Node & Product & ContentNode & UniformResourceId
     where: ProductToProductCategoryConnectionWhereArgs
   ): ProductToProductCategoryConnection
 
-  """Fields of the ProductDetails ACF Field Group"""
+  """Fragment of the ProductDetails ACF Field Group"""
   productDetails: ProductDetails
 
   """The id field matches the WP_Post-&gt;ID field."""
@@ -41809,7 +41809,7 @@ type GroupProduct implements Node & Product & ContentNode & UniformResourceIdent
     where: ProductToProductCategoryConnectionWhereArgs
   ): ProductToProductCategoryConnection
 
-  """Fields of the ProductDetails ACF Field Group"""
+  """Fragment of the ProductDetails ACF Field Group"""
   productDetails: ProductDetails
 
   """The id field matches the WP_Post-&gt;ID field."""
